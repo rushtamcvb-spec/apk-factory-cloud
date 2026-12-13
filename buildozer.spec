@@ -1,4 +1,5 @@
 [app]
+android.accept_sdk_license = True
 title = MyApp
 package.name = myapp
 package.domain = org.example
