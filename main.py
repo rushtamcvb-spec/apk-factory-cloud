@@ -1,9 +1,10 @@
 import kivy
 from kivy.app import App
 from kivy.lang import Builder
-from kivy.properties import StringProperty, NumericProperty
-from kivy.uix.popup import Popup
 from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.popup import Popup
+from kivy.uix.button import Button
+from kivy.uix.textinput import TextInput
 
 kivy.require('2.0.0')
 
@@ -126,13 +127,24 @@ class MainScreen(BoxLayout):
 
     def open_custom_tip(self):
         content = BoxLayout(orientation='vertical', padding=10, spacing=10)
-        tip_input = TextInput(hint_text='Enter tip %', multiline=False,
-                              input_filter='int', font_size='20sp',
-                              background_color=(.2, .2, .2, 1),
-                              foreground_color=(1,1,1,1))
-        btn = DarkButton(text='OK')
+        tip_input = TextInput(
+            hint_text='Enter tip %',
+            multiline=False,
+            input_filter='int',
+            font_size='20sp',
+            background_color=(.2, .2, .2, 1),
+            foreground_color=(1, 1, 1, 1)
+        )
+        ok_btn = Button(
+            text='OK',
+            size_hint_y=None,
+            height=40,
+            background_normal='',
+            background_color=(.2, .2, .2, 1),
+            color=(1, 1, 1, 1)
+        )
         content.add_widget(tip_input)
-        content.add_widget(btn)
+        content.add_widget(ok_btn)
 
         popup = Popup(title='Custom Tip', content=content,
                       size_hint=(.8, .4), auto_dismiss=False)
@@ -141,7 +153,7 @@ class MainScreen(BoxLayout):
             if tip_input.text:
                 self.ids.tip_input.text = tip_input.text
             popup.dismiss()
-        btn.bind(on_release=set_custom)
+        ok_btn.bind(on_release=set_custom)
         popup.open()
 
     def calculate(self):
