@@ -11,18 +11,6 @@ kivy.require('2.0.0')
 KV = '''
 #:import dp kivy.metrics.dp
 
-<DarkLabel@Label>:
-    color: 1, 1, 1, 1
-    font_size: '20sp'
-
-<DarkButton@Button>:
-    background_normal: ''
-    background_color: .2, .2, .2, 1
-    color: 1, 1, 1, 1
-    font_size: '22sp'
-    size_hint_y: None
-    height: dp(60)
-
 <MainScreen>:
     orientation: 'vertical'
     padding: dp(20)
@@ -34,9 +22,10 @@ KV = '''
             pos: self.pos
             size: self.size
 
-    DarkLabel:
+    Label:
         text: 'Tip Calculator & Bill Splitter'
         font_size: '28sp'
+        color: 1,1,1,1
         size_hint_y: None
         height: self.texture_size[1]
 
@@ -46,8 +35,9 @@ KV = '''
         row_default_height: dp(50)
         spacing: dp(10)
 
-        DarkLabel:
+        Label:
             text: 'Bill Amount ($):'
+            color: 1,1,1,1
         TextInput:
             id: bill_input
             hint_text: 'e.g., 123.45'
@@ -56,8 +46,9 @@ KV = '''
             foreground_color: 1,1,1,1
             font_size: '20sp'
 
-        DarkLabel:
+        Label:
             text: 'Number of People:'
+            color: 1,1,1,1
         TextInput:
             id: people_input
             hint_text: 'e.g., 4'
@@ -66,8 +57,9 @@ KV = '''
             foreground_color: 1,1,1,1
             font_size: '20sp'
 
-        DarkLabel:
+        Label:
             text: 'Tip %:'
+            color: 1,1,1,1
         TextInput:
             id: tip_input
             hint_text: 'e.g., 15'
@@ -82,23 +74,43 @@ KV = '''
         height: dp(70)
         spacing: dp(10)
 
-        DarkButton:
+        Button:
             text: '10%'
+            background_normal: ''
+            background_color: .2, .2, .2, 1
+            color: 1,1,1,1
+            font_size: '22sp'
             on_release: root.set_tip(10)
-        DarkButton:
+        Button:
             text: '15%'
+            background_normal: ''
+            background_color: .2, .2, .2, 1
+            color: 1,1,1,1
+            font_size: '22sp'
             on_release: root.set_tip(15)
-        DarkButton:
+        Button:
             text: '20%'
+            background_normal: ''
+            background_color: .2, .2, .2, 1
+            color: 1,1,1,1
+            font_size: '22sp'
             on_release: root.set_tip(20)
-        DarkButton:
+        Button:
             text: 'Custom'
+            background_normal: ''
+            background_color: .2, .2, .2, 1
+            color: 1,1,1,1
+            font_size: '22sp'
             on_release: root.open_custom_tip()
 
-    DarkButton:
+    Button:
         text: 'Calculate'
         size_hint_y: None
         height: dp(70)
+        background_normal: ''
+        background_color: .2, .2, .2, 1
+        color: 1,1,1,1
+        font_size: '22sp'
         on_release: root.calculate()
 
     BoxLayout:
@@ -107,78 +119,21 @@ KV = '''
         height: dp(150)
         spacing: dp(10)
 
-        DarkLabel:
+        Label:
             id: tip_amount_label
             text: ''
-        DarkLabel:
+            color: 1,1,1,1
+            font_size: '20sp'
+        Label:
             id: total_amount_label
             text: ''
-        DarkLabel:
+            color: 1,1,1,1
+            font_size: '20sp'
+        Label:
             id: per_person_label
             text: ''
+            color: 1,1,1,1
+            font_size: '20sp'
 '''
 
-class MainScreen(BoxLayout):
-    def set_tip(self, percent):
-        self.ids.tip_input.text = str(percent)
-
-    def open_custom_tip(self):
-        content = BoxLayout(orientation='vertical', padding=10, spacing=10)
-        tip_input = TextInput(
-            hint_text='Enter tip %',
-            multiline=False,
-            background_color=(.2, .2, .2, 1),
-            foreground_color=(1, 1, 1, 1),
-            font_size='20sp'
-        )
-        ok_btn = Button(
-            text='OK',
-            size_hint_y=None,
-            height=40,
-            background_normal='',
-            background_color=(.2, .2, .2, 1),
-            color=(1, 1, 1, 1)
-        )
-        content.add_widget(tip_input)
-        content.add_widget(ok_btn)
-
-        popup = Popup(title='Custom Tip', content=content,
-                      size_hint=(.8, .4), auto_dismiss=False)
-
-        def set_custom(_):
-            if tip_input.text:
-                self.ids.tip_input.text = tip_input.text
-            popup.dismiss()
-        ok_btn.bind(on_release=set_custom)
-        popup.open()
-
-    def calculate(self):
-        try:
-            bill = float(self.ids.bill_input.text)
-            people = int(self.ids.people_input.text)
-            tip_percent = float(self.ids.tip_input.text)
-            if people <= 0:
-                raise ValueError
-        except Exception:
-            self.ids.tip_amount_label.text = 'Invalid input'
-            self.ids.total_amount_label.text = ''
-            self.ids.per_person_label.text = ''
-            return
-
-        tip_amount = bill * tip_percent / 100.0
-        total = bill + tip_amount
-        per_person = total / people
-
-        self.ids.tip_amount_label.text = f'Tip Amount: ${tip_amount:.2f}'
-        self.ids.total_amount_label.text = f'Total Amount: ${total:.2f}'
-        self.ids.per_person_label.text = f'Per Person: ${per_person:.2f}'
-
-class TipSplitterApp(App):
-    def build(self):
-        from kivy.core.window import Window
-        Window.clearcolor = (.1, .1, .1, 1)
-        Builder.load_string(KV)
-        return MainScreen()
-
-if __name__ == '__main__':
-    TipSplitterApp().run()
+class MainScreen(BoxLayout
