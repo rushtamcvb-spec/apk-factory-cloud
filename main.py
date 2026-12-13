@@ -1,13 +1,14 @@
 import kivy
 from kivy.app import App
 from kivy.lang import Builder
-from kivy.metrics import dp
 from kivy.core.window import Window
 
 # Dark theme background
 Window.clearcolor = (0.1, 0.1, 0.1, 1)
 
 KV = '''
+#:import dp kivy.metrics.dp
+
 BoxLayout:
     orientation: 'vertical'
     padding: dp(20)
@@ -26,6 +27,7 @@ BoxLayout:
         font_size: dp(24)
         size_hint_y: None
         height: dp(70)
+        background_normal: ''
         background_color: 0.2, 0.2, 0.2, 1
         foreground_color: 1, 1, 1, 1
         cursor_color: 1, 1, 1, 1
@@ -39,6 +41,7 @@ BoxLayout:
         font_size: dp(24)
         size_hint_y: None
         height: dp(70)
+        background_normal: ''
         background_color: 0.2, 0.2, 0.2, 1
         foreground_color: 1, 1, 1, 1
         cursor_color: 1, 1, 1, 1
@@ -52,6 +55,7 @@ BoxLayout:
         font_size: dp(24)
         size_hint_y: None
         height: dp(70)
+        background_normal: ''
         background_color: 0.2, 0.2, 0.2, 1
         foreground_color: 1, 1, 1, 1
         cursor_color: 1, 1, 1, 1
