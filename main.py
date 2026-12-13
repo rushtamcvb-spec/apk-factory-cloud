@@ -97,6 +97,7 @@ BoxLayout:
     Label:
         id: result_label
         text: ''
+        markup: True
         halign: 'center'
         valign: 'middle'
         text_size: self.size
