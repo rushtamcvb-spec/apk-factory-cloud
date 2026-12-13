@@ -1,139 +1,155 @@
 import kivy
 from kivy.app import App
 from kivy.lang import Builder
-from kivy.uix.boxlayout import BoxLayout
-from kivy.uix.popup import Popup
-from kivy.uix.button import Button
-from kivy.uix.textinput import TextInput
+from kivy.core.window import Window
+from kivy.properties import StringProperty
 
-kivy.require('2.0.0')
+# Dark background
+Window.clearcolor = (0.07, 0.07, 0.07, 1)
 
 KV = '''
 #:import dp kivy.metrics.dp
 
-<MainScreen>:
+<LargeButton@Button>:
+    font_size: dp(24)
+    size_hint_y: None
+    height: dp(60)
+    background_normal: ''
+    background_color: (0.2, 0.2, 0.2, 1)
+    color: (1, 1, 1, 1)
+
+<LargeLabel@Label>:
+    font_size: dp(22)
+    color: (1, 1, 1, 1)
+
+BoxLayout:
     orientation: 'vertical'
     padding: dp(20)
-    spacing: dp(20)
-    canvas.before:
-        Color:
-            rgba: .1, .1, .1, 1
-        Rectangle:
-            pos: self.pos
-            size: self.size
+    spacing: dp(15)
 
-    Label:
-        text: 'Tip Calculator & Bill Splitter'
-        font_size: '28sp'
-        color: 1,1,1,1
+    LargeLabel:
+        text: "Tip Calculator & Bill Splitter"
         size_hint_y: None
-        height: self.texture_size[1]
+        height: dp(40)
+        bold: True
+        halign: 'center'
+        valign: 'middle'
+        text_size: self.size
 
     GridLayout:
         cols: 2
-        row_force_default: True
         row_default_height: dp(50)
+        row_force_default: True
         spacing: dp(10)
 
-        Label:
-            text: 'Bill Amount ($):'
-            color: 1,1,1,1
+        LargeLabel:
+            text: "Bill Amount ($):"
+            halign: 'right'
+            valign: 'middle'
+            text_size: self.size
         TextInput:
             id: bill_input
-            hint_text: 'e.g., 123.45'
+            hint_text: "e.g., 123.45"
             multiline: False
-            background_color: .2, .2, .2, 1
-            foreground_color: 1,1,1,1
-            font_size: '20sp'
+            font_size: dp(20)
+            background_color: (0.15,0.15,0.15,1)
+            foreground_color: (1,1,1,1)
+            cursor_color: (1,1,1,1)
 
-        Label:
-            text: 'Number of People:'
-            color: 1,1,1,1
-        TextInput:
-            id: people_input
-            hint_text: 'e.g., 4'
-            multiline: False
-            background_color: .2, .2, .2, 1
-            foreground_color: 1,1,1,1
-            font_size: '20sp'
-
-        Label:
-            text: 'Tip %:'
-            color: 1,1,1,1
+        LargeLabel:
+            text: "Tip %:"
+            halign: 'right'
+            valign: 'middle'
+            text_size: self.size
         TextInput:
             id: tip_input
-            hint_text: 'e.g., 15'
+            hint_text: "e.g., 15"
             multiline: False
-            background_color: .2, .2, .2, 1
-            foreground_color: 1,1,1,1
-            font_size: '20sp'
+            font_size: dp(20)
+            background_color: (0.15,0.15,0.15,1)
+            foreground_color: (1,1,1,1)
+            cursor_color: (1,1,1,1)
 
-    GridLayout:
-        cols: 4
-        size_hint_y: None
-        height: dp(70)
-        spacing: dp(10)
-
-        Button:
-            text: '10%'
-            background_normal: ''
-            background_color: .2, .2, .2, 1
-            color: 1,1,1,1
-            font_size: '22sp'
-            on_release: root.set_tip(10)
-        Button:
-            text: '15%'
-            background_normal: ''
-            background_color: .2, .2, .2, 1
-            color: 1,1,1,1
-            font_size: '22sp'
-            on_release: root.set_tip(15)
-        Button:
-            text: '20%'
-            background_normal: ''
-            background_color: .2, .2, .2, 1
-            color: 1,1,1,1
-            font_size: '22sp'
-            on_release: root.set_tip(20)
-        Button:
-            text: 'Custom'
-            background_normal: ''
-            background_color: .2, .2, .2, 1
-            color: 1,1,1,1
-            font_size: '22sp'
-            on_release: root.open_custom_tip()
-
-    Button:
-        text: 'Calculate'
-        size_hint_y: None
-        height: dp(70)
-        background_normal: ''
-        background_color: .2, .2, .2, 1
-        color: 1,1,1,1
-        font_size: '22sp'
-        on_release: root.calculate()
+        LargeLabel:
+            text: "People:"
+            halign: 'right'
+            valign: 'middle'
+            text_size: self.size
+        TextInput:
+            id: people_input
+            hint_text: "e.g., 3"
+            multiline: False
+            font_size: dp(20)
+            background_color: (0.15,0.15,0.15,1)
+            foreground_color: (1,1,1,1)
+            cursor_color: (1,1,1,1)
 
     BoxLayout:
-        orientation: 'vertical'
         size_hint_y: None
-        height: dp(150)
+        height: dp(70)
         spacing: dp(10)
 
-        Label:
-            id: tip_amount_label
-            text: ''
-            color: 1,1,1,1
-            font_size: '20sp'
-        Label:
-            id: total_amount_label
-            text: ''
-            color: 1,1,1,1
-            font_size: '20sp'
-        Label:
-            id: per_person_label
-            text: ''
-            color: 1,1,1,1
-            font_size: '20sp'
+        LargeButton:
+            text: "Calculate"
+            on_release: app.calculate()
+        LargeButton:
+            text: "Clear"
+            on_release: app.clear_fields()
+
+    GridLayout:
+        cols: 1
+        row_default_height: dp(40)
+        row_force_default: True
+        spacing: dp(5)
+
+        LargeLabel:
+            id: tip_amount_lbl
+            text: "Tip Amount: $0.00"
+        LargeLabel:
+            id: total_with_tip_lbl
+            text: "Total with Tip: $0.00"
+        LargeLabel:
+            id: per_person_lbl
+            text: "Per Person: $0.00"
 '''
 
-class MainScreen(BoxLayout
+
+class TipApp(App):
+    def build(self):
+        return Builder.load_string(KV)
+
+    def calculate(self):
+        try:
+            bill = float(self.root.ids.bill_input.text)
+            tip_percent = float(self.root.ids.tip_input.text) / 100.0
+            people = int(self.root.ids.people_input.text)
+            if people <= 0:
+                raise ValueError("People must be > 0")
+        except Exception:
+            self.show_error()
+            return
+
+        tip_amount = bill * tip_percent
+        total = bill + tip_amount
+        per_person = total / people
+
+        self.root.ids.tip_amount_lbl.text = f"Tip Amount: ${tip_amount:,.2f}"
+        self.root.ids.total_with_tip_lbl.text = f"Total with Tip: ${total:,.2f}"
+        self.root.ids.per_person_lbl.text = f"Per Person: ${per_person:,.2f}"
+
+    def clear_fields(self):
+        self.root.ids.bill_input.text = ''
+        self.root.ids.tip_input.text = ''
+        self.root.ids.people_input.text = ''
+        self.root.ids.tip_amount_lbl.text = "Tip Amount: $0.00"
+        self.root.ids.total_with_tip_lbl.text = "Total with Tip: $0.00"
+        self.root.ids.per_person_lbl.text = "Per Person: $0.00"
+
+    def show_error(self):
+        self.root.ids.tip_amount_lbl.text = "Tip Amount: Invalid input"
+        self.root.ids.total_with_tip_lbl.text = "Total with Tip: Invalid input"
+        self.root.ids.per_person_lbl.text = "Per Person: Invalid input"
+
+
+if __name__ == '__main__':
+    TipApp().run()
