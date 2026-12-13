@@ -1,6 +1,7 @@
+# Environment tweaks to avoid libffi build issues in pythonforandroid
 import os
-# Disable libffi usage in pythonforandroid (workaround for build issues)
 os.environ.setdefault('PYTHON_FOR_ANDROID_DISABLE_LIBFFI', '1')
+os.environ.setdefault('PYTHONFORANDROID_DISABLE_LIBFFI', '1')
 
 import kivy
 from kivy.app import App
@@ -20,7 +21,7 @@ class CalculatorScreen(BoxLayout):
     def __init__(self, **kwargs):
         super().__init__(orientation='vertical', padding=20, spacing=20, **kwargs)
 
-        # Input fields container
+        # Input fields
         self.inputs = GridLayout(cols=2,
                                  row_force_default=True,
                                  row_default_height=60,
