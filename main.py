@@ -4,7 +4,7 @@ from kivy.lang import Builder
 from kivy.core.window import Window
 from kivy.metrics import dp
 
-# Ensure a dark background
+# Dark background
 Window.clearcolor = (0.1, 0.1, 0.1, 1)
 
 KV = '''
@@ -38,7 +38,6 @@ BoxLayout:
             id: bill_input
             hint_text: "e.g., 123.45"
             multiline: False
-            input_filter: 'float'
             font_size: '20sp'
             background_normal: ''
             background_color: 0.2,0.2,0.2,1
@@ -120,13 +119,18 @@ class TipSplitterApp(App):
 
     def calculate(self):
         try:
-            bill = float(self.root.ids.bill_input.text or 0)
-            tip_percent = float(self.root.ids.tip_input.text or 0) / 100.0
-            people = int(self.root.ids.people_input.text or 1)
+            bill_text = self.root.ids.bill_input.text.strip()
+            bill = float(bill_text) if bill_text else 0.0
+
+            tip_text = self.root.ids.tip_input.text.strip()
+            tip_percent = float(tip_text) / 100.0 if tip_text else 0.0
+
+            people_text = self.root.ids.people_input.text.strip()
+            people = int(people_text) if people_text else 1
             if people <= 0:
                 people = 1
         except ValueError:
-            # Invalid input; ignore calculation
+            # Invalid numeric entry; ignore calculation
             return
 
         tip_amount = bill * tip_percent
