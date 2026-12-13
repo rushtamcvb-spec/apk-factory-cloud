@@ -1,6 +1,5 @@
 import kivy
 from kivy.app import App
-from kivy.core.window import Window
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.gridlayout import GridLayout
 from kivy.uix.label import Label
@@ -9,7 +8,6 @@ from kivy.uix.button import Button
 from kivy.properties import StringProperty
 
 kivy.require('2.0.0')
-Window.clearcolor = (0.09, 0.09, 0.09, 1)  # dark background
 
 
 class CalculatorScreen(BoxLayout):
@@ -18,8 +16,12 @@ class CalculatorScreen(BoxLayout):
     def __init__(self, **kwargs):
         super().__init__(orientation='vertical', padding=20, spacing=20, **kwargs)
 
-        # Input fields
-        self.inputs = GridLayout(cols=2, row_force_default=True, row_default_height=60, spacing=10, size_hint_y=None)
+        # Input fields container
+        self.inputs = GridLayout(cols=2,
+                                 row_force_default=True,
+                                 row_default_height=60,
+                                 spacing=10,
+                                 size_hint_y=None)
         self.inputs.bind(minimum_height=self.inputs.setter('height'))
 
         self._add_field("Bill Amount ($):", "bill")
@@ -70,11 +72,12 @@ class CalculatorScreen(BoxLayout):
         try:
             bill = float(self.bill_input.text)
             tip_percent = float(self.tip_input.text) / 100.0
-            people = int(float(self.people_input.text))  # allow decimal entry then cast
+            people = int(float(self.people_input.text))
             if people <= 0:
                 raise ValueError
         except Exception:
             self.result_label.text = "[color=ff3333]Invalid input[/color]"
+            self.result_label.markup = True
             return
 
         tip_amount = bill * tip_percent
@@ -91,7 +94,18 @@ class CalculatorScreen(BoxLayout):
 
 class TipCalculatorApp(App):
     def build(self):
-        return CalculatorScreen()
+        # Dark background using a simple canvas instruction
+        root = CalculatorScreen()
+        with root.canvas.before:
+            from kivy.graphics import Color, Rectangle
+            Color(0.09, 0.09, 0.09, 1)
+            self.rect = Rectangle(pos=root.pos, size=root.size)
+        root.bind(size=self._update_rect, pos=self._update_rect)
+        return root
+
+    def _update_rect(self, instance, value):
+        self.rect.pos = instance.pos
+        self.rect.size = instance.size
 
 
 if __name__ == '__main__':
