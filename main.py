@@ -1,13 +1,15 @@
 import kivy
 from kivy.app import App
 from kivy.lang import Builder
-from kivy.properties import StringProperty, NumericProperty
 from kivy.core.window import Window
+from kivy.metrics import dp
 
 kivy.require('2.0.0')
 Window.clearcolor = (0.1, 0.1, 0.1, 1)  # dark background
 
 KV = '''
+#:import dp kivy.metrics.dp
+
 BoxLayout:
     orientation: 'vertical'
     padding: dp(20)
@@ -38,6 +40,7 @@ BoxLayout:
             multiline: False
             input_filter: 'float'
             font_size: '20sp'
+            background_normal: ''
             background_color: 0.2,0.2,0.2,1
             foreground_color: 1,1,1,1
             cursor_color: 1,1,1,1
@@ -54,6 +57,7 @@ BoxLayout:
             multiline: False
             input_filter: 'int'
             font_size: '20sp'
+            background_normal: ''
             background_color: 0.2,0.2,0.2,1
             foreground_color: 1,1,1,1
             cursor_color: 1,1,1,1
@@ -70,6 +74,7 @@ BoxLayout:
             multiline: False
             input_filter: 'int'
             font_size: '20sp'
+            background_normal: ''
             background_color: 0.2,0.2,0.2,1
             foreground_color: 1,1,1,1
             cursor_color: 1,1,1,1
