@@ -1,29 +1,33 @@
 import kivy
 from kivy.app import App
 from kivy.lang import Builder
-from kivy.core.window import Window
-
-# Dark background
-Window.clearcolor = (0.12, 0.12, 0.12, 1)
 
 KV = '''
+#:import utils kivy.utils
+
 BoxLayout:
     orientation: 'vertical'
-    padding: 20
-    spacing: 20
+    padding: dp(20)
+    spacing: dp(20)
+    canvas.before:
+        Color:
+            rgba: utils.get_color_from_hex('#1e1e1e')
+        Rectangle:
+            pos: self.pos
+            size: self.size
 
     Label:
         text: 'Tip Calculator & Bill Splitter'
-        font_size: 32
+        font_size: '32sp'
         color: 1,1,1,1
         size_hint_y: None
         height: self.texture_size[1]
 
     GridLayout:
         cols: 2
-        row_default_height: 50
+        row_default_height: dp(50)
         row_force_default: True
-        spacing: 10
+        spacing: dp(10)
 
         Label:
             text: 'Bill Amount ($):'
@@ -36,8 +40,8 @@ BoxLayout:
             id: bill_input
             multiline: False
             input_filter: 'float'
-            font_size: 24
-            background_color: 0.2,0.2,0.2,1
+            font_size: '24sp'
+            background_color: .2,.2,.2,1
             foreground_color: 1,1,1,1
             cursor_color: 1,1,1,1
 
@@ -52,8 +56,8 @@ BoxLayout:
             id: tip_input
             multiline: False
             input_filter: 'float'
-            font_size: 24
-            background_color: 0.2,0.2,0.2,1
+            font_size: '24sp'
+            background_color: .2,.2,.2,1
             foreground_color: 1,1,1,1
             cursor_color: 1,1,1,1
 
@@ -68,30 +72,30 @@ BoxLayout:
             id: people_input
             multiline: False
             input_filter: 'int'
-            font_size: 24
-            background_color: 0.2,0.2,0.2,1
+            font_size: '24sp'
+            background_color: .2,.2,.2,1
             foreground_color: 1,1,1,1
             cursor_color: 1,1,1,1
 
     BoxLayout:
         size_hint_y: None
-        height: 60
-        spacing: 10
+        height: dp(60)
+        spacing: dp(10)
 
         Button:
             text: 'Calculate'
             background_normal: ''
-            background_color: 0.25,0.25,0.25,1
+            background_color: .25,.25,.25,1
             color: 1,1,1,1
-            font_size: 24
+            font_size: '24sp'
             on_release: app.calculate()
 
         Button:
             text: 'Clear'
             background_normal: ''
-            background_color: 0.25,0.25,0.25,1
+            background_color: .25,.25,.25,1
             color: 1,1,1,1
-            font_size: 24
+            font_size: '24sp'
             on_release: app.clear_fields()
 
     Label:
@@ -103,7 +107,7 @@ BoxLayout:
         text_size: self.size
         color: 1,1,1,1
         size_hint_y: None
-        height: 120
+        height: dp(120)
 '''
 
 class TipCalculatorApp(App):
@@ -117,7 +121,7 @@ class TipCalculatorApp(App):
             people = int(self.root.ids.people_input.text or 1)
             if people <= 0:
                 people = 1
-        except ValueError:
+        except Exception:
             self.root.ids.result_label.text = '[color=ff3333]Invalid input[/color]'
             return
 
