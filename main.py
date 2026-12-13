@@ -4,8 +4,8 @@ from kivy.lang import Builder
 from kivy.core.window import Window
 from kivy.metrics import dp
 
-kivy.require('2.0.0')
-Window.clearcolor = (0.1, 0.1, 0.1, 1)  # dark background
+# Ensure a dark background
+Window.clearcolor = (0.1, 0.1, 0.1, 1)
 
 KV = '''
 #:import dp kivy.metrics.dp
@@ -126,6 +126,7 @@ class TipSplitterApp(App):
             if people <= 0:
                 people = 1
         except ValueError:
+            # Invalid input; ignore calculation
             return
 
         tip_amount = bill * tip_percent
