@@ -52,7 +52,6 @@ KV = '''
             id: bill_input
             hint_text: 'e.g., 123.45'
             multiline: False
-            input_filter: 'float'
             background_color: .2, .2, .2, 1
             foreground_color: 1,1,1,1
             font_size: '20sp'
@@ -63,7 +62,6 @@ KV = '''
             id: people_input
             hint_text: 'e.g., 4'
             multiline: False
-            input_filter: 'int'
             background_color: .2, .2, .2, 1
             foreground_color: 1,1,1,1
             font_size: '20sp'
@@ -74,7 +72,6 @@ KV = '''
             id: tip_input
             hint_text: 'e.g., 15'
             multiline: False
-            input_filter: 'int'
             background_color: .2, .2, .2, 1
             foreground_color: 1,1,1,1
             font_size: '20sp'
@@ -130,10 +127,9 @@ class MainScreen(BoxLayout):
         tip_input = TextInput(
             hint_text='Enter tip %',
             multiline=False,
-            input_filter='int',
-            font_size='20sp',
             background_color=(.2, .2, .2, 1),
-            foreground_color=(1, 1, 1, 1)
+            foreground_color=(1, 1, 1, 1),
+            font_size='20sp'
         )
         ok_btn = Button(
             text='OK',
@@ -149,7 +145,7 @@ class MainScreen(BoxLayout):
         popup = Popup(title='Custom Tip', content=content,
                       size_hint=(.8, .4), auto_dismiss=False)
 
-        def set_custom(instance):
+        def set_custom(_):
             if tip_input.text:
                 self.ids.tip_input.text = tip_input.text
             popup.dismiss()
@@ -164,7 +160,7 @@ class MainScreen(BoxLayout):
             if people <= 0:
                 raise ValueError
         except Exception:
-            self.ids.tip_amount_label.text = '[color=ff3333]Invalid input[/color]'
+            self.ids.tip_amount_label.text = 'Invalid input'
             self.ids.total_amount_label.text = ''
             self.ids.per_person_label.text = ''
             return
@@ -179,7 +175,6 @@ class MainScreen(BoxLayout):
 
 class TipSplitterApp(App):
     def build(self):
-        self.title = 'Tip Calculator & Splitter'
         from kivy.core.window import Window
         Window.clearcolor = (.1, .1, .1, 1)
         Builder.load_string(KV)
