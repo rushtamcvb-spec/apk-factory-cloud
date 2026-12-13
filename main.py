@@ -1,3 +1,7 @@
+import os
+# Disable libffi usage in pythonforandroid (workaround for build issues)
+os.environ.setdefault('PYTHON_FOR_ANDROID_DISABLE_LIBFFI', '1')
+
 import kivy
 from kivy.app import App
 from kivy.uix.boxlayout import BoxLayout
@@ -94,8 +98,8 @@ class CalculatorScreen(BoxLayout):
 
 class TipCalculatorApp(App):
     def build(self):
-        # Dark background using a simple canvas instruction
         root = CalculatorScreen()
+        # Dark background
         with root.canvas.before:
             from kivy.graphics import Color, Rectangle
             Color(0.09, 0.09, 0.09, 1)
