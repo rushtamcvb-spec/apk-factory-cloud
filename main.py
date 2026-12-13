@@ -1,10 +1,10 @@
 import kivy
 from kivy.app import App
 from kivy.lang import Builder
-from kivy.properties import StringProperty, NumericProperty
 from kivy.core.window import Window
+from kivy.metrics import dp
 
-# Dark mode background
+# Dark background
 Window.clearcolor = (0.1, 0.1, 0.1, 1)
 
 KV = '''
@@ -29,8 +29,7 @@ KV = '''
     cursor_color: (1, 1, 1, 1)
     multiline: False
     halign: 'center'
-    valign: 'middle'
-    padding_y: (self.height - self.line_height) / 2
+    padding: [dp(10), (self.height - self.line_height) / 2]
 
 BoxLayout:
     orientation: 'vertical'
