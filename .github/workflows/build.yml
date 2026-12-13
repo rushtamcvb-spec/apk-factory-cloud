@@ -36,7 +36,23 @@ jobs:
       - name: Install buildozer
         run: pip install buildozer cython
 
-      - name: Build APK
+      - name: Bootstrap buildozer's private Android SDK (first pass, failure expected)
+        run: buildozer -v android debug || true
+
+      - name: Work around buildozer bug 2067 (broken build-tools;38.0.0rc1 auto-pick)
+        run: |
+          SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
+          STABLE="build-tools;34.0.0"
+          if [ -x "$SDK_ROOT/tools/bin/sdkmanager" ]; then
+            SDKMANAGER="$SDK_ROOT/tools/bin/sdkmanager"
+          else
+            SDKMANAGER=$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n1)
+          fi
+          echo "Using sdkmanager at: $SDKMANAGER"
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" "$STABLE"
+          ls "$SDK_ROOT/build-tools" || true
+
+      - name: Build APK (real build)
         run: buildozer -v android debug
 
       - name: Upload APK
