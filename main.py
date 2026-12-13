@@ -2,7 +2,6 @@ import kivy
 from kivy.app import App
 from kivy.lang import Builder
 from kivy.core.window import Window
-from kivy.properties import StringProperty
 
 # Dark background
 Window.clearcolor = (0.07, 0.07, 0.07, 1)
@@ -31,7 +30,6 @@ BoxLayout:
         text: "Tip Calculator & Bill Splitter"
         size_hint_y: None
         height: dp(40)
-        bold: True
         halign: 'center'
         valign: 'middle'
         text_size: self.size
@@ -124,7 +122,7 @@ class TipApp(App):
             tip_percent = float(self.root.ids.tip_input.text) / 100.0
             people = int(self.root.ids.people_input.text)
             if people <= 0:
-                raise ValueError("People must be > 0")
+                raise ValueError
         except Exception:
             self.show_error()
             return
