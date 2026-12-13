@@ -1,145 +1,98 @@
 import kivy
 from kivy.app import App
-from kivy.lang import Builder
+from kivy.core.window import Window
+from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.gridlayout import GridLayout
+from kivy.uix.label import Label
+from kivy.uix.textinput import TextInput
+from kivy.uix.button import Button
+from kivy.properties import StringProperty
 
-KV = '''
-#:import utils kivy.utils
+kivy.require('2.0.0')
+Window.clearcolor = (0.09, 0.09, 0.09, 1)  # dark background
 
-BoxLayout:
-    orientation: 'vertical'
-    padding: dp(20)
-    spacing: dp(20)
-    canvas.before:
-        Color:
-            rgba: utils.get_color_from_hex('#1e1e1e')
-        Rectangle:
-            pos: self.pos
-            size: self.size
 
-    Label:
-        text: 'Tip Calculator & Bill Splitter'
-        font_size: '32sp'
-        color: 1,1,1,1
-        size_hint_y: None
-        height: self.texture_size[1]
+class CalculatorScreen(BoxLayout):
+    result_text = StringProperty("")
 
-    GridLayout:
-        cols: 2
-        row_default_height: dp(50)
-        row_force_default: True
-        spacing: dp(10)
+    def __init__(self, **kwargs):
+        super().__init__(orientation='vertical', padding=20, spacing=20, **kwargs)
 
-        Label:
-            text: 'Bill Amount ($):'
-            halign: 'right'
-            valign: 'middle'
-            text_size: self.size
-            color: 1,1,1,1
+        # Input fields
+        self.inputs = GridLayout(cols=2, row_force_default=True, row_default_height=60, spacing=10, size_hint_y=None)
+        self.inputs.bind(minimum_height=self.inputs.setter('height'))
 
-        TextInput:
-            id: bill_input
-            multiline: False
-            input_filter: 'float'
-            font_size: '24sp'
-            background_color: .2,.2,.2,1
-            foreground_color: 1,1,1,1
-            cursor_color: 1,1,1,1
+        self._add_field("Bill Amount ($):", "bill")
+        self._add_field("Tip %:", "tip")
+        self._add_field("People:", "people")
 
-        Label:
-            text: 'Tip %:'
-            halign: 'right'
-            valign: 'middle'
-            text_size: self.size
-            color: 1,1,1,1
+        self.add_widget(self.inputs)
 
-        TextInput:
-            id: tip_input
-            multiline: False
-            input_filter: 'float'
-            font_size: '24sp'
-            background_color: .2,.2,.2,1
-            foreground_color: 1,1,1,1
-            cursor_color: 1,1,1,1
+        # Calculate button
+        calc_btn = Button(text="CALCULATE",
+                          size_hint_y=None,
+                          height=80,
+                          background_normal='',
+                          background_color=(0.2, 0.6, 0.9, 1),
+                          color=(1, 1, 1, 1),
+                          font_size='24sp')
+        calc_btn.bind(on_release=self.calculate)
+        self.add_widget(calc_btn)
 
-        Label:
-            text: 'Number of People:'
-            halign: 'right'
-            valign: 'middle'
-            text_size: self.size
-            color: 1,1,1,1
+        # Result label
+        self.result_label = Label(text=self.result_text,
+                                  halign='center',
+                                  valign='middle',
+                                  color=(1, 1, 1, 1),
+                                  font_size='22sp')
+        self.result_label.bind(texture_size=self.result_label.setter('size'))
+        self.add_widget(self.result_label)
 
-        TextInput:
-            id: people_input
-            multiline: False
-            input_filter: 'int'
-            font_size: '24sp'
-            background_color: .2,.2,.2,1
-            foreground_color: 1,1,1,1
-            cursor_color: 1,1,1,1
+    def _add_field(self, label_text, attr_name):
+        lbl = Label(text=label_text,
+                    halign='right',
+                    valign='middle',
+                    color=(1, 1, 1, 1),
+                    font_size='20sp')
+        lbl.bind(size=lbl.setter('text_size'))
+        ti = TextInput(multiline=False,
+                       input_filter='float',
+                       font_size='20sp',
+                       background_normal='',
+                       background_color=(0.15, 0.15, 0.15, 1),
+                       foreground_color=(1, 1, 1, 1),
+                       cursor_color=(1, 1, 1, 1))
+        setattr(self, f"{attr_name}_input", ti)
+        self.inputs.add_widget(lbl)
+        self.inputs.add_widget(ti)
 
-    BoxLayout:
-        size_hint_y: None
-        height: dp(60)
-        spacing: dp(10)
-
-        Button:
-            text: 'Calculate'
-            background_normal: ''
-            background_color: .25,.25,.25,1
-            color: 1,1,1,1
-            font_size: '24sp'
-            on_release: app.calculate()
-
-        Button:
-            text: 'Clear'
-            background_normal: ''
-            background_color: .25,.25,.25,1
-            color: 1,1,1,1
-            font_size: '24sp'
-            on_release: app.clear_fields()
-
-    Label:
-        id: result_label
-        text: ''
-        markup: True
-        halign: 'center'
-        valign: 'middle'
-        text_size: self.size
-        color: 1,1,1,1
-        size_hint_y: None
-        height: dp(120)
-'''
-
-class TipCalculatorApp(App):
-    def build(self):
-        return Builder.load_string(KV)
-
-    def calculate(self):
+    def calculate(self, *args):
         try:
-            bill = float(self.root.ids.bill_input.text or 0)
-            tip_percent = float(self.root.ids.tip_input.text or 0)
-            people = int(self.root.ids.people_input.text or 1)
+            bill = float(self.bill_input.text)
+            tip_percent = float(self.tip_input.text) / 100.0
+            people = int(float(self.people_input.text))  # allow decimal entry then cast
             if people <= 0:
-                people = 1
+                raise ValueError
         except Exception:
-            self.root.ids.result_label.text = '[color=ff3333]Invalid input[/color]'
+            self.result_label.text = "[color=ff3333]Invalid input[/color]"
             return
 
-        tip_amount = bill * tip_percent / 100
+        tip_amount = bill * tip_percent
         total = bill + tip_amount
         per_person = total / people
 
-        self.root.ids.result_label.text = (
-            f'[b]Tip:[/b] ${tip_amount:.2f}\\n'
-            f'[b]Total with Tip:[/b] ${total:.2f}\\n'
-            f'[b]Each Pays:[/b] ${per_person:.2f}'
+        self.result_label.text = (
+            f"[b]Tip:[/b] ${tip_amount:.2f}\n"
+            f"[b]Total:[/b] ${total:.2f}\n"
+            f"[b]Each Pays:[/b] ${per_person:.2f}"
         )
+        self.result_label.markup = True
 
-    def clear_fields(self):
-        self.root.ids.bill_input.text = ''
-        self.root.ids.tip_input.text = ''
-        self.root.ids.people_input.text = ''
-        self.root.ids.result_label.text = ''
+
+class TipCalculatorApp(App):
+    def build(self):
+        return CalculatorScreen()
+
 
 if __name__ == '__main__':
     TipCalculatorApp().run()
