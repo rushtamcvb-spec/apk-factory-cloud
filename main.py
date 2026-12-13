@@ -1,8 +1,11 @@
 import kivy
+kivy.require('2.0.0')  # ensure compatible Kivy version
+
 from kivy.app import App
 from kivy.lang import Builder
 from kivy.core.window import Window
 from kivy.properties import StringProperty
+from kivy.uix.boxlayout import BoxLayout
 
 # Dark mode background
 Window.clearcolor = (0.1, 0.1, 0.1, 1)
@@ -113,7 +116,7 @@ KV = '''
             text_size: self.size
 '''
 
-class CalculatorScreen(kivy.uix.boxlayout.BoxLayout):
+class CalculatorScreen(BoxLayout):
     tip_amount_text = StringProperty("Tip: $0.00")
     total_per_person_text = StringProperty("Each Pays: $0.00")
 
