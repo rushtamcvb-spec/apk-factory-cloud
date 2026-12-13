@@ -1,4 +1,6 @@
 import kivy
+kivy.require('2.1.0')  # ensure compatible Kivy version
+
 from kivy.app import App
 from kivy.lang import Builder
 from kivy.core.window import Window
